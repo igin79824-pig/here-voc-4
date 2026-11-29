@@ -1,0 +1,2924 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>翰林 Here We Go 5 - Unit 4 單字精熟互動學習網 (How Many Koalas Are There? &amp; Festival-Christmas)</title>
+  <style>
+    /* ==========================================================================
+       1. 全域變數與「森林動物園 × 溫馨耶誕」色彩系統 (零外部依賴)
+       ========================================================================== */
+    :root {
+      --bg-page: #f4fbf7;
+      --bg-card: #ffffff;
+      --emerald-50: #ecfdf5;
+      --emerald-100: #d1fae5;
+      --emerald-200: #a7f3d0;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --emerald-900: #064e3b;
+      --amber-50: #fffbeb;
+      --amber-100: #fef3c7;
+      --amber-200: #fde68a;
+      --amber-400: #fbbf24;
+      --amber-500: #f59e0b;
+      --amber-700: #b45309;
+      --amber-900: #78350f;
+      --coral-50: #fff1f2;
+      --coral-100: #ffe4e6;
+      --coral-200: #fecdd3;
+      --coral-500: #f43f5e;
+      --coral-600: #e11d48;
+      --coral-800: #9f1239;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-500: #64748b;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --shadow-sm: 0 2px 8px rgba(6, 78, 59, 0.06);
+      --shadow-md: 0 6px 18px rgba(6, 78, 59, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Nunito", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(145deg, #ecfdf5 0%, #fffbeb 52%, #fff1f2 100%);
+      color: var(--slate-800);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ==========================================================================
+       2. 頂部導覽與學習進度儀表板
+       ========================================================================== */
+    .app-header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 4px solid var(--emerald-600);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 12px 0;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--emerald-600), var(--amber-500));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
+      flex-shrink: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .pill-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .pill-emerald {
+      background: var(--emerald-100);
+      color: var(--emerald-900);
+      border: 1px solid var(--emerald-200);
+    }
+
+    .pill-coral {
+      background: var(--coral-100);
+      color: var(--coral-800);
+      border: 1px solid var(--coral-200);
+    }
+
+    .app-title {
+      font-size: clamp(16px, 2.4vw, 22px);
+      font-weight: 900;
+      color: var(--slate-900);
+      letter-spacing: -0.01em;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-pill {
+      padding: 8px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-rate {
+      background: var(--emerald-100);
+      color: var(--emerald-900);
+      border: 1.5px solid var(--emerald-200);
+    }
+    .btn-rate:hover { background: var(--emerald-200); }
+
+    .btn-report {
+      background: var(--amber-400);
+      color: var(--slate-900);
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
+    }
+    .btn-report:hover { background: var(--amber-500); color: #fff; }
+
+    .btn-reset {
+      background: var(--coral-50);
+      color: var(--coral-600);
+      border: 1.5px solid var(--coral-200);
+    }
+    .btn-reset:hover { background: var(--coral-100); }
+
+    /* 學生資料列 */
+    .student-bar {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: var(--slate-100);
+      border-radius: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-bar-label {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--slate-700);
+    }
+
+    .student-input {
+      background: #fff;
+      border: 1.5px solid var(--slate-300);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-800);
+      outline: none;
+    }
+
+    .student-input:focus {
+      border-color: var(--emerald-500);
+    }
+
+    .auto-save-note {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--emerald-700);
+    }
+
+    /* 四大數據儀表板卡片 */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+      .auto-save-note { display: none; }
+    }
+
+    .dash-card {
+      border-radius: 14px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1.5px solid transparent;
+    }
+
+    .dash-emerald { background: var(--emerald-50); border-color: var(--emerald-200); }
+    .dash-amber { background: var(--amber-50); border-color: var(--amber-200); }
+    .dash-coral { background: var(--coral-50); border-color: var(--coral-200); }
+    .dash-slate { background: var(--slate-50); border-color: var(--slate-200); }
+
+    .dash-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--slate-500);
+    }
+
+    .dash-val {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--slate-900);
+      margin-top: 1px;
+    }
+
+    .dash-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-500);
+    }
+
+    .dash-icon {
+      font-size: 22px;
+    }
+
+    /* ==========================================================================
+       3. 五大關卡分頁導覽列 (Tab Navigation)
+       ========================================================================== */
+    .main-content {
+      padding: 20px 0 48px;
+    }
+
+    .stage-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .stage-nav { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .stage-nav { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .tab-btn {
+      background: #fff;
+      border: 2px solid var(--slate-200);
+      border-radius: 18px;
+      padding: 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--emerald-300);
+    }
+
+    .tab-btn.active {
+      border-color: var(--emerald-600);
+      background: var(--emerald-50);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+
+    .tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .tab-emoji {
+      font-size: 20px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--slate-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tab-btn.active .tab-emoji {
+      background: #fff;
+    }
+
+    .tab-badge {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--slate-100);
+      color: var(--slate-700);
+    }
+
+    .tab-badge.done {
+      background: var(--emerald-600);
+      color: #fff;
+    }
+
+    .tab-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--slate-900);
+    }
+
+    .tab-desc {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate-500);
+    }
+
+    /* ==========================================================================
+       4. 通用卡片容器與按鈕元件
+       ========================================================================== */
+    .stage-panel {
+      display: none;
+    }
+
+    .stage-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-card {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      border: 2px solid var(--emerald-200);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--slate-100);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--emerald-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--slate-500);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .btn-secondary {
+      background: var(--slate-100);
+      color: var(--slate-700);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .btn-secondary:hover { background: var(--slate-200); }
+
+    .btn-primary {
+      background: var(--emerald-600);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+    }
+    .btn-primary:hover { background: var(--emerald-700); }
+
+    .btn-tts {
+      background: var(--amber-100);
+      color: var(--amber-900);
+      border: 1.5px solid var(--amber-200);
+      padding: 7px 12px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-tts:hover { background: var(--amber-200); }
+
+    /* ==========================================================================
+       5. 關卡一：3D 有聲單字翻翻卡
+       ========================================================================== */
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 7px 13px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--slate-100);
+      color: var(--slate-700);
+    }
+
+    .filter-btn.active {
+      background: var(--emerald-600);
+      color: #fff;
+    }
+
+    .flashcards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .flashcards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .flashcards-grid { grid-template-columns: 1fr; }
+    }
+
+    .fc-scene {
+      perspective: 1000px;
+      height: 280px;
+      cursor: pointer;
+    }
+
+    .fc-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid var(--slate-200);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .fc-face.mastered-border {
+      border-color: var(--amber-400);
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 45%);
+    }
+
+    .fc-back {
+      transform: rotateY(180deg);
+      border-color: var(--emerald-500);
+      background: linear-gradient(145deg, #ecfdf5 0%, #ffffff 55%, #fffbeb 100%);
+    }
+
+    .fc-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cat-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .cat-animals { background: var(--emerald-100); color: var(--emerald-900); }
+    .cat-christmas { background: var(--coral-100); color: var(--coral-800); }
+    .cat-phonics { background: var(--amber-100); color: var(--amber-900); }
+
+    .star-toggle {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      border: 1px solid var(--slate-300);
+    }
+
+    .star-toggle.is-mastered {
+      background: var(--amber-400);
+      color: var(--slate-900);
+      border-color: var(--amber-500);
+    }
+
+    .fc-center {
+      text-align: center;
+      margin: auto 0;
+    }
+
+    .fc-emoji {
+      font-size: 44px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .fc-word {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--slate-900);
+      letter-spacing: 0.01em;
+    }
+
+    .fc-phonetic {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-700);
+      background: var(--emerald-50);
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 8px;
+      margin-top: 4px;
+    }
+
+    .fc-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--slate-100);
+    }
+
+    .fc-flip-hint {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-500);
+    }
+
+    .fc-back-zh {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--emerald-900);
+    }
+
+    .fc-tip-box {
+      background: #fff;
+      border: 1px solid var(--emerald-200);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--slate-700);
+    }
+
+    .fc-ex-box {
+      background: var(--amber-50);
+      border: 1px solid var(--amber-200);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    /* ==========================================================================
+       6. 測驗題目卡片 (關卡二、三、五)
+       ========================================================================== */
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .q-card {
+      border: 2px solid var(--slate-200);
+      border-radius: 18px;
+      padding: 18px;
+      background: #fff;
+    }
+
+    .q-card.correct {
+      border-color: var(--emerald-500);
+      background: rgba(236, 253, 245, 0.35);
+    }
+
+    .q-card.wrong {
+      border-color: var(--coral-500);
+      background: rgba(255, 241, 242, 0.35);
+    }
+
+    .q-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-num {
+      background: var(--emerald-600);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .q-text {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 14px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    .opt-wrap {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .opt-btn {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--slate-200);
+      background: var(--slate-50);
+      color: var(--slate-800);
+      font-size: 15px;
+      font-weight: 800;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: var(--emerald-50);
+      border-color: var(--emerald-300);
+    }
+
+    .opt-btn.opt-correct {
+      background: var(--emerald-100);
+      border-color: var(--emerald-600);
+      color: var(--emerald-900);
+    }
+
+    .opt-btn.opt-wrong {
+      background: var(--coral-100);
+      border-color: var(--coral-600);
+      color: var(--coral-800);
+    }
+
+    .opt-btn.opt-dim {
+      opacity: 0.6;
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1.5px solid var(--slate-300);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .opt-audio-btn {
+      padding: 0 12px;
+      border-radius: 14px;
+      background: var(--slate-100);
+      border: 1.5px solid var(--slate-200);
+      font-size: 14px;
+    }
+    .opt-audio-btn:hover { background: var(--amber-100); }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .feedback-box.fb-ok {
+      background: var(--emerald-100);
+      border: 1.5px solid var(--emerald-500);
+      color: var(--emerald-900);
+    }
+
+    .feedback-box.fb-err {
+      background: var(--coral-50);
+      border: 1.5px solid var(--coral-500);
+      color: var(--slate-800);
+    }
+
+    /* ==========================================================================
+       7. 關卡四：字母拼圖與拼寫特訓
+       ========================================================================== */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--slate-100);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--slate-200);
+    }
+
+    .mode-btn {
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      background: transparent;
+      color: var(--slate-700);
+    }
+
+    .mode-btn.active {
+      background: var(--emerald-600);
+      color: #fff;
+    }
+
+    .spell-slot-area {
+      min-height: 58px;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--slate-50);
+      border: 2px dashed var(--emerald-400);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tile-btn {
+      min-width: 42px;
+      height: 44px;
+      padding: 0 11px;
+      border-radius: 11px;
+      font-size: 18px;
+      font-weight: 900;
+      border: 2px solid var(--emerald-300);
+      background: #fff;
+      color: var(--slate-900);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .tile-btn.selected {
+      background: var(--emerald-600);
+      color: #fff;
+      border-color: var(--emerald-700);
+    }
+
+    .tile-btn.space-tile {
+      font-size: 13px;
+      background: var(--amber-50);
+      border-color: var(--amber-400);
+      color: var(--amber-900);
+    }
+
+    .tile-btn.selected.space-tile {
+      background: var(--amber-500);
+      color: #fff;
+    }
+
+    .spell-input {
+      width: 100%;
+      max-width: 380px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--emerald-300);
+      font-size: 18px;
+      font-weight: 800;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .spell-input:focus {
+      border-color: var(--emerald-600);
+    }
+
+    .diff-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .diff-char {
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-family: monospace;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .diff-ok {
+      background: var(--emerald-100);
+      color: var(--emerald-900);
+      border: 1px solid var(--emerald-500);
+    }
+
+    .diff-bad {
+      background: var(--coral-100);
+      color: var(--coral-800);
+      border: 1px solid var(--coral-500);
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       8. 關卡五：專屬錯題急救包 & 總結卡片
+       ========================================================================== */
+    .clinic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .clinic-grid { grid-template-columns: 1fr; }
+    }
+
+    .clinic-card {
+      background: var(--coral-50);
+      border: 2px solid var(--coral-200);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .clinic-choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .clinic-opt {
+      background: #fff;
+      border: 1.5px solid var(--slate-300);
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--slate-800);
+    }
+
+    .clinic-opt:hover {
+      background: var(--emerald-50);
+      border-color: var(--emerald-500);
+    }
+
+    .summary-banner {
+      background: linear-gradient(135deg, var(--emerald-600), var(--amber-500));
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* ==========================================================================
+       9. Modal 彈窗與 Toast 提示框
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 22px;
+      max-width: 500px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .report-textarea {
+      width: 100%;
+      height: 230px;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--slate-300);
+      background: var(--slate-50);
+      font-family: monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--slate-900);
+      resize: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--slate-900);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       頂部導覽與學習進度儀表板
+       ===================================================================== -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-box">
+          <div class="brand-logo" aria-hidden="true">🐨</div>
+          <div>
+            <div class="tag-row">
+              <span class="pill-tag pill-emerald">翰林 Here We Go 5 · G5 第一學期</span>
+              <span class="pill-tag pill-coral">🦁 Animals &amp; 🎄 Christmas</span>
+            </div>
+            <h1 class="app-title">Unit 4 單字精熟互動學習網 — How Many Koalas Are There? &amp; Christmas</h1>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn-pill btn-rate" onclick="toggleSpeechRate()" title="切換全域美式英語朗讀語速">
+            🔊 <span id="rateLabel">1.0x 正常語速</span>
+          </button>
+          <button class="btn-pill btn-report" onclick="copyScoreReport()" title="一鍵複製學習成績單到剪貼簿">
+            📋 複製成績單
+          </button>
+          <button class="btn-pill btn-reset" onclick="openResetModal()" title="清除本單元所有測驗紀錄">
+            🔄 重置本單元紀錄
+          </button>
+        </div>
+      </div>
+
+      <!-- 班級、座號、姓名輸入列 -->
+      <div class="student-bar">
+        <span class="student-bar-label">🎓 學生資料：</span>
+        <select id="classSelect" class="student-input" onchange="saveStudentProfile()">
+          <option value="">選擇班級</option>
+          <option value="5年1班">5年1班</option>
+          <option value="5年2班">5年2班</option>
+          <option value="5年3班">5年3班</option>
+          <option value="5年4班">5年4班</option>
+          <option value="5年5班">5年5班</option>
+          <option value="5年6班">5年6班</option>
+          <option value="5年7班">5年7班</option>
+          <option value="5年8班">5年8班</option>
+        </select>
+        <input type="text" id="seatInput" class="student-input" style="width: 90px;" placeholder="座號" maxlength="4" oninput="saveStudentProfile()" />
+        <input type="text" id="nameInput" class="student-input" style="width: 140px;" placeholder="輸入姓名" maxlength="12" oninput="saveStudentProfile()" />
+        <span class="auto-save-note">💾 進度自動儲存於本機 (hwg5_u4_vocab_mastery_v1)</span>
+      </div>
+
+      <!-- 即時進度儀表板 -->
+      <div class="dashboard-grid">
+        <div class="dash-card dash-emerald">
+          <div>
+            <div class="dash-label">已記熟單字卡</div>
+            <div class="dash-val"><span id="dashMastered">0</span> <span class="dash-sub">/ 22 字</span></div>
+          </div>
+          <div class="dash-icon">⭐</div>
+        </div>
+
+        <div class="dash-card dash-amber">
+          <div>
+            <div class="dash-label">完成題數與正確率</div>
+            <div class="dash-val"><span id="dashDone">0</span><span class="dash-sub">/38 題 (<span id="dashAccuracy">0</span>%)</span></div>
+          </div>
+          <div class="dash-icon">🎯</div>
+        </div>
+
+        <div class="dash-card dash-coral">
+          <div>
+            <div class="dash-label">整體精熟總分</div>
+            <div class="dash-val"><span id="dashMasteryScore">0</span> <span class="dash-sub">/ 100 分</span></div>
+          </div>
+          <div class="dash-icon">🏆</div>
+        </div>
+
+        <div class="dash-card dash-slate">
+          <div>
+            <div class="dash-label">榮譽稱號與星等</div>
+            <div class="dash-val" id="dashBadgeTitle" style="font-size: 14px;">🌱 森林見習生</div>
+            <div id="dashStars" style="font-size: 12px; letter-spacing: 1px;">☆☆☆☆☆</div>
+          </div>
+          <div class="dash-icon">🎖️</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       主內容：五大單字精熟關卡
+       ===================================================================== -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- 關卡分頁導覽列 -->
+      <nav class="stage-nav" aria-label="五大單字精熟關卡">
+        <button class="tab-btn active" id="tab-flashcards" onclick="switchTab('flashcards')">
+          <div class="tab-top">
+            <span class="tab-emoji">🃏</span>
+            <span class="tab-badge" id="badge-flashcards">0/22</span>
+          </div>
+          <div>
+            <div class="tab-title">1. 有聲單字翻翻卡</div>
+            <div class="tab-desc">音標・音節・例句朗讀</div>
+          </div>
+        </button>
+
+        <button class="tab-btn" id="tab-meaning" onclick="switchTab('meaning')">
+          <div class="tab-top">
+            <span class="tab-emoji">🎯</span>
+            <span class="tab-badge" id="badge-meaning">0/10</span>
+          </div>
+          <div>
+            <div class="tab-title">2. 看中選英＆定義配對</div>
+            <div class="tab-desc">字義與情境線索 (10題)</div>
+          </div>
+        </button>
+
+        <button class="tab-btn" id="tab-listening" onclick="switchTab('listening')">
+          <div class="tab-top">
+            <span class="tab-emoji">👂</span>
+            <span class="tab-badge" id="badge-listening">0/10</span>
+          </div>
+          <div>
+            <div class="tab-title">3. 聽音辨字挑戰</div>
+            <div class="tab-desc">易混淆字音聽辨 (10題)</div>
+          </div>
+        </button>
+
+        <button class="tab-btn" id="tab-spelling" onclick="switchTab('spelling')">
+          <div class="tab-top">
+            <span class="tab-emoji">🧩</span>
+            <span class="tab-badge" id="badge-spelling">0/10</span>
+          </div>
+          <div>
+            <div class="tab-title">4. 字母拼圖與拼寫特訓</div>
+            <div class="tab-desc">觸控方塊＆鍵盤 (10題)</div>
+          </div>
+        </button>
+
+        <button class="tab-btn" id="tab-boss" onclick="switchTab('boss')">
+          <div class="tab-top">
+            <span class="tab-emoji">🚑</span>
+            <span class="tab-badge" id="badge-boss">0/8</span>
+          </div>
+          <div>
+            <div class="tab-title">5. 錯題急救＆精熟總測驗</div>
+            <div class="tab-desc">弱點診所＋8題總挑戰</div>
+          </div>
+        </button>
+      </nav>
+
+      <!-- ===================================================================
+           關卡 1：有聲單字翻翻卡
+           =================================================================== -->
+      <section id="panel-flashcards" class="stage-panel active">
+        <div class="section-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">🃏 關卡一：有聲單字翻翻卡 (Audio Flashcards)</h2>
+              <p class="section-subtitle">點擊卡片翻面看中文解釋、記憶秘訣與例句；點擊喇叭聆聽標準發音，背熟後按下「⭐ 標記已記熟」！</p>
+            </div>
+            <div class="filter-group">
+              <button class="filter-btn active" id="filter-all" onclick="setFlashcardFilter('all')">全部單字 (22)</button>
+              <button class="filter-btn" id="filter-animals" onclick="setFlashcardFilter('animals')">🦁 動物單字 (8)</button>
+              <button class="filter-btn" id="filter-christmas" onclick="setFlashcardFilter('christmas')">🎄 耶誕節慶 (6)</button>
+              <button class="filter-btn" id="filter-phonics" onclick="setFlashcardFilter('phonics')">🔤 自然發音 u_e/ue/ui (8)</button>
+            </div>
+          </div>
+
+          <div id="flashcardsGrid" class="flashcards-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           關卡 2：看中選英 & 情境定義配對 (10 題)
+           =================================================================== -->
+      <section id="panel-meaning" class="stage-panel">
+        <div class="section-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">🎯 關卡二：看中選英 &amp; 情境定義配對 (10 題)</h2>
+              <p class="section-subtitle">點擊選項立即檢核正誤與繁體中文解析！答錯的單字會自動加入關卡五「錯題急救包」。</p>
+            </div>
+            <button class="btn-secondary" onclick="resetStage('meaning')">🔄 重新練習本關卡</button>
+          </div>
+
+          <div id="meaningList" class="q-list"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           關卡 3：聽音辨字挑戰 (10 題)
+           =================================================================== -->
+      <section id="panel-listening" class="stage-panel">
+        <div class="section-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">👂 關卡三：聽音辨字挑戰 (10 題)</h2>
+              <p class="section-subtitle">點擊「🔊 播放題目發音」或「🐢 慢速播放」，分辨易混淆的近似字音，點擊選項立即檢核！</p>
+            </div>
+            <button class="btn-secondary" onclick="resetStage('listening')">🔄 重新練習本關卡</button>
+          </div>
+
+          <div id="listeningList" class="q-list"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           關卡 4：字母拼圖與拼寫特訓 (10 題)
+           =================================================================== -->
+      <section id="panel-spelling" class="stage-panel">
+        <div class="section-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">🧩 關卡四：字母拼圖與拼寫特訓 (10 題)</h2>
+              <p class="section-subtitle">支援「字母方塊點擊模式（含空格與大小寫）」與「鍵盤打字模式」，答錯提供逐字母色彩比對！</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+              <div class="mode-switch">
+                <button class="mode-btn active" id="mode-tiles" onclick="setSpellingMode('tiles')">🧩 字母方塊點擊模式 (適合平板)</button>
+                <button class="mode-btn" id="mode-keyboard" onclick="setSpellingMode('keyboard')">⌨️ 鍵盤打字模式</button>
+              </div>
+              <button class="btn-secondary" onclick="resetStage('spelling')">🔄 重置</button>
+            </div>
+          </div>
+
+          <div id="spellingList" class="q-list"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           關卡 5：專屬錯題急救包 & 精熟總挑戰 (8 題)
+           =================================================================== -->
+      <section id="panel-boss" class="stage-panel">
+        <!-- 上半部：錯題急救包 -->
+        <div class="section-card" style="border-color: var(--coral-200);">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title" style="color: var(--coral-800);">🚑 專屬錯題急救包 (Wrong-Word Clinic)</h2>
+              <p class="section-subtitle">自動收集你在關卡二至四曾答錯的單字。在此完成「立即重練此字」並答對，即可將單字移出錯題清單！</p>
+            </div>
+            <span class="pill-tag pill-coral" id="clinicCountBadge" style="font-size: 13px; padding: 6px 12px;">待加強：0 字</span>
+          </div>
+
+          <div id="clinicContainer"></div>
+        </div>
+
+        <!-- 下半部：8 題精熟總挑戰 -->
+        <div class="section-card" style="border-color: var(--amber-400);">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title" style="color: var(--amber-900);">🏆 Unit 4 精熟總挑戰 (8 題綜合測驗)</h2>
+              <p class="section-subtitle">涵蓋動物單複數拼寫、耶誕節慶字彙與 u_e / ue / ui 自然發音規則，點擊選項立即檢核！</p>
+            </div>
+            <button class="btn-secondary" onclick="resetStage('boss')">🔄 重新挑戰</button>
+          </div>
+
+          <div id="bossList" class="q-list"></div>
+
+          <!-- 總結獎勵卡片 -->
+          <div id="completionSummaryCard"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 重置確認 Modal -->
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal-box">
+      <h3 style="font-size: 18px; font-weight: 900; color: var(--slate-900); margin-bottom: 8px;">⚠️ 確定要重置 Unit 4 所有學習紀錄嗎？</h3>
+      <p style="font-size: 14px; color: var(--slate-700); line-height: 1.6;">
+        這將會清除本單元 22 張單字卡的「已記熟」標記、四大測驗關卡分數與錯題急救包紀錄（您的班級、座號與姓名會為您保留）。
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+        <button class="btn-secondary" style="padding: 10px 16px; font-size: 14px;" onclick="closeResetModal()">取消</button>
+        <button class="btn-pill btn-reset" style="padding: 10px 18px; font-size: 14px;" onclick="confirmResetAll()">確定重置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 成績單預覽與複製 Modal -->
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal-box">
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <h3 style="font-size: 18px; font-weight: 900; color: var(--slate-900);">📋 Unit 4 單字精熟學習成績單</h3>
+        <button class="btn-secondary" onclick="closeReportModal()">✕</button>
+      </div>
+      <p style="font-size: 12px; color: var(--slate-500); margin-top: 4px;">已為您自動複製到剪貼簿，也可直接檢視或再次複製下方文字：</p>
+      <textarea id="reportTextArea" class="report-textarea" readonly></textarea>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
+        <button class="btn-secondary" style="padding: 10px 16px; font-size: 14px;" onclick="closeReportModal()">關閉</button>
+        <button class="btn-primary" onclick="manualCopyFromModal()">📋 再次複製文字</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示框 -->
+  <div id="toastBox" class="toast">提示訊息</div>
+
+  <script>
+    /* ==========================================================================
+       1. Unit 4 核心字彙庫 (22 個核心單字，嚴格對應翰林版 Here We Go 5 課綱)
+       ========================================================================== */
+    const VOCAB_DATA = [
+      // 1. Core Animals (8 words)
+      {
+        id: 'v_elephant',
+        word: 'elephant',
+        category: 'animals',
+        emoji: '🐘',
+        ipa: '/ˈɛləfənt/',
+        syllables: 'el-e-phant',
+        zh: '大象',
+        example: 'There is one big elephant.',
+        exampleZh: '那裡有一隻大象。',
+        tip: '三音節 el-e-phant，注意 ph 發 /f/ 的音（和 phone、photo 一樣）！'
+      },
+      {
+        id: 'v_horse',
+        word: 'horse',
+        category: 'animals',
+        emoji: '🐴',
+        ipa: '/hɔrs/',
+        syllables: 'horse',
+        zh: '馬',
+        example: 'Does he like horses?',
+        exampleZh: '他喜歡馬嗎？',
+        tip: 'h-o-r-s-e，中間是 or 發 /ɔr/，注意不要和 house（房子，ou）搞混喔！'
+      },
+      {
+        id: 'v_lion',
+        word: 'lion',
+        category: 'animals',
+        emoji: '🦁',
+        ipa: '/ˈlaɪən/',
+        syllables: 'li-on',
+        zh: '獅子',
+        example: 'How many lions are there?',
+        exampleZh: '那裡有幾隻獅子？',
+        tip: '兩音節 li-on，字首 li 發 /laɪ/，字尾是 -on。'
+      },
+      {
+        id: 'v_monkey',
+        word: 'monkey',
+        category: 'animals',
+        emoji: '🐵',
+        ipa: '/ˈmʌŋki/',
+        syllables: 'mon-key',
+        zh: '猴子',
+        example: 'There are nine monkeys in the tree.',
+        exampleZh: '樹上有九隻猴子。',
+        tip: '拆分記憶：mon + key（鑰匙）= monkey（猴子），複數直接加 s 變成 monkeys！'
+      },
+      {
+        id: 'v_tiger',
+        word: 'tiger',
+        category: 'animals',
+        emoji: '🐯',
+        ipa: '/ˈtaɪgər/',
+        syllables: 'ti-ger',
+        zh: '老虎',
+        example: 'Look! The tiger is sleeping.',
+        exampleZh: '看！那隻老虎正在睡覺。',
+        tip: '兩音節 ti-ger，i 發長母音 /aɪ/，字尾 er 發 /ɚ/。'
+      },
+      {
+        id: 'v_turtle',
+        word: 'turtle',
+        category: 'animals',
+        emoji: '🐢',
+        ipa: '/ˈtɜrtəl/',
+        syllables: 'tur-tle',
+        zh: '烏龜',
+        example: 'There are two small turtles.',
+        exampleZh: '那裡有兩隻小烏龜。',
+        tip: '兩音節 tur-tle，ur 發 /ɝ/ 的音，字尾是 -tle。'
+      },
+      {
+        id: 'v_zebra',
+        word: 'zebra',
+        category: 'animals',
+        emoji: '🦓',
+        ipa: '/ˈzibrə/',
+        syllables: 'ze-bra',
+        zh: '斑馬',
+        example: 'She likes zebras very much.',
+        exampleZh: '她非常喜歡斑馬。',
+        tip: '字母 Z 開頭的代表動物：ze-bra（斑馬），身上有黑白條紋！'
+      },
+      {
+        id: 'v_koala',
+        word: 'koala',
+        category: 'animals',
+        emoji: '🐨',
+        ipa: '/koʊˈɑlə/',
+        syllables: 'ko-a-la',
+        zh: '無尾熊',
+        example: 'Koalas are special animals in Australia.',
+        exampleZh: '無尾熊是澳大利亞的特有動物。',
+        tip: '三音節 ko-a-la，k 開頭、a 結尾，是澳洲最具代表性的有袋類動物！'
+      },
+
+      // 2. Festival - Christmas (6 words)
+      {
+        id: 'v_bell',
+        word: 'bell',
+        category: 'christmas',
+        emoji: '🔔',
+        ipa: '/bɛl/',
+        syllables: 'bell',
+        zh: '鈴鐺',
+        example: 'There is a gold bell on the tree.',
+        exampleZh: '樹上有一個金色的鈴鐺。',
+        tip: '短母音 e，字尾有兩個 l（b-e-l-l），聖誕歌曲 Jingle Bells 就是它！'
+      },
+      {
+        id: 'v_candy_cane',
+        word: 'candy cane',
+        category: 'christmas',
+        emoji: '🍬',
+        ipa: '/ˈkændi keɪn/',
+        syllables: 'can-dy cane',
+        zh: '拐杖糖',
+        example: "I'd like a red and white candy cane.",
+        exampleZh: '我想要一根紅白相間的拐杖糖。',
+        tip: '兩個字分開寫（中間有空格）：candy（糖果）+ cane（手杖，a_e 發長音 /e/）。'
+      },
+      {
+        id: 'v_christmas_tree',
+        word: 'Christmas tree',
+        category: 'christmas',
+        emoji: '🎄',
+        ipa: '/ˈkrɪsməs tri/',
+        syllables: 'Christ-mas tree',
+        zh: '聖誕樹',
+        example: "Let's put a star on the Christmas tree.",
+        exampleZh: '我們把星星放到聖誕樹上吧。',
+        tip: 'Christmas 是節慶專有名詞，字首 C 必須大寫，且中間的 t 不發音喔！'
+      },
+      {
+        id: 'v_star',
+        word: 'star',
+        category: 'christmas',
+        emoji: '⭐',
+        ipa: '/stɑr/',
+        syllables: 'star',
+        zh: '星星',
+        example: 'Look at the bright star!',
+        exampleZh: '看那顆閃亮的星星！',
+        tip: 'st + ar = star，和 car、park 一樣都有 ar 發 /ɑr/。'
+      },
+      {
+        id: 'v_stocking',
+        word: 'stocking',
+        category: 'christmas',
+        emoji: '🧦',
+        ipa: '/ˈstɑkɪŋ/',
+        syllables: 'stock-ing',
+        zh: '聖誕襪',
+        example: 'Santa puts gifts in the stocking.',
+        exampleZh: '聖誕老人把禮物放進聖誕襪裡。',
+        tip: 'stock + ing = stocking，短母音 o 加上 ck 結尾。'
+      },
+      {
+        id: 'v_santa_claus',
+        word: 'Santa Claus',
+        category: 'christmas',
+        emoji: '🎅',
+        ipa: '/ˈsæntə klɔz/',
+        syllables: 'San-ta Claus',
+        zh: '聖誕老人',
+        example: 'Merry Christmas, Santa Claus!',
+        exampleZh: '聖誕快樂，聖誕老人！',
+        tip: '人名專有名詞：Santa 的 S 與 Claus 的 C 兩個字首都要大寫！'
+      },
+
+      // 3. Phonics u_e, ue, ui (8 words)
+      {
+        id: 'v_cute',
+        word: 'cute',
+        category: 'phonics',
+        emoji: '🥰',
+        ipa: '/kjut/',
+        syllables: 'cute (u_e)',
+        zh: '可愛的',
+        example: 'The baby koala is very cute.',
+        exampleZh: '這隻小無尾熊非常可愛。',
+        tip: 'Phonics [u_e]：字尾不發音的 e 讓前面的 u 發長音 /ju/（c-u-t-e）。'
+      },
+      {
+        id: 'v_fuse',
+        word: 'fuse',
+        category: 'phonics',
+        emoji: '🧨',
+        ipa: '/fjuz/',
+        syllables: 'fuse (u_e)',
+        zh: '保險絲；導火線',
+        example: 'Check the fuse in the box.',
+        exampleZh: '檢查盒子裡的保險絲。',
+        tip: 'Phonics [u_e]：f-u-s-e，u 發長音 /ju/，s 在母音間發 /z/。'
+      },
+      {
+        id: 'v_luke',
+        word: 'Luke',
+        category: 'phonics',
+        emoji: '👦',
+        ipa: '/luk/',
+        syllables: 'Luke (u_e)',
+        zh: '路克（男子名）',
+        example: 'Luke likes turtles and zebras.',
+        exampleZh: '路克喜歡烏龜和斑馬。',
+        tip: 'Phonics [u_e]：人名字首 L 大寫（L-u-k-e），u 發長母音 /u/。'
+      },
+      {
+        id: 'v_flute',
+        word: 'flute',
+        category: 'phonics',
+        emoji: '🎶',
+        ipa: '/flut/',
+        syllables: 'flute (u_e)',
+        zh: '長笛',
+        example: 'She can play the flute well.',
+        exampleZh: '她長笛吹得很好。',
+        tip: 'Phonics [u_e]：fl + u_e + t = flute（長笛），注意不要和 fruit（水果）搞混！'
+      },
+      {
+        id: 'v_blue',
+        word: 'blue',
+        category: 'phonics',
+        emoji: '🔵',
+        ipa: '/blu/',
+        syllables: 'blue (ue)',
+        zh: '藍色的',
+        example: 'I have a blue stocking.',
+        exampleZh: '我有一隻藍色的聖誕襪。',
+        tip: 'Phonics [ue]：字尾母音組合 ue 在一起發長母音 /u/（b-l-u-e）。'
+      },
+      {
+        id: 'v_glue',
+        word: 'glue',
+        category: 'phonics',
+        emoji: '🧴',
+        ipa: '/glu/',
+        syllables: 'glue (ue)',
+        zh: '膠水',
+        example: 'Pass me the glue, please.',
+        exampleZh: '請把膠水遞給我。',
+        tip: 'Phonics [ue]：把 blue 的字首 b 換成 g 就是 glue（膠水）囉！'
+      },
+      {
+        id: 'v_juice',
+        word: 'juice',
+        category: 'phonics',
+        emoji: '🧃',
+        ipa: '/dʒus/',
+        syllables: 'juice (ui)',
+        zh: '果汁',
+        example: 'Would you like some apple juice?',
+        exampleZh: '你想要喝點蘋果汁嗎？',
+        tip: 'Phonics [ui]：母音組合 ui 發長母音 /u/，字尾 ce 發 /s/（j-u-i-c-e）。'
+      },
+      {
+        id: 'v_suit',
+        word: 'suit',
+        category: 'phonics',
+        emoji: '🤵',
+        ipa: '/sut/',
+        syllables: 'suit (ui)',
+        zh: '西裝；套裝',
+        example: 'Santa Claus wears a red suit.',
+        exampleZh: '聖誕老人穿著一套紅色的套裝。',
+        tip: 'Phonics [ui]：s-u-i-t，ui 發長母音 /u/，注意不要和多一個 e 的 sweet（甜的）混淆！'
+      }
+    ];
+
+    /* ==========================================================================
+       2. 四大測驗關卡題庫
+       ========================================================================== */
+    // 關卡 2：看中選英 & 情境定義配對 (10 題)
+    const MEANING_QUESTIONS = [
+      {
+        id: 'm1',
+        targetWord: 'koala',
+        question: '一種來自澳大利亞（Australia）、喜歡待在尤加利樹上睡覺與吃樹葉的可愛動物是？',
+        options: ['koala', 'lion', 'zebra', 'tiger'],
+        answer: 0,
+        explanation: '無尾熊（koala）是澳大利亞的特有動物；lion 是獅子，zebra 是斑馬，tiger 是老虎。'
+      },
+      {
+        id: 'm2',
+        targetWord: 'stocking',
+        question: '聖誕夜時，小朋友會掛在床邊或壁爐旁，讓聖誕老人把禮物放進去的襪子叫做？',
+        options: ['stocking', 'candy cane', 'bell', 'star'],
+        answer: 0,
+        explanation: '「聖誕襪」的英文是 stocking；candy cane 是拐杖糖，bell 是鈴鐺，star 是星星。'
+      },
+      {
+        id: 'm3',
+        targetWord: 'flute',
+        question: '一種用嘴巴橫吹演奏的樂器，拼讀規則為「u_e」長母音，請問是哪一個單字？',
+        options: ['flute', 'glue', 'suit', 'juice'],
+        answer: 0,
+        explanation: 'flute（f-l-u-t-e）是「長笛」，符合 u_e 拼讀規則；glue 是膠水（ue），suit 是西裝（ui），juice 是果汁（ui）。'
+      },
+      {
+        id: 'm4',
+        targetWord: 'turtle',
+        question: '背上有堅硬的殼、在陸地上爬得很慢但在水裡很會游泳的動物是？',
+        options: ['turtle', 'monkey', 'horse', 'elephant'],
+        answer: 0,
+        explanation: '「烏龜」的英文是 turtle（tur-tle）；monkey 是猴子，horse 是馬，elephant 是大象。'
+      },
+      {
+        id: 'm5',
+        targetWord: 'candy cane',
+        question: '聖誕節常見的紅白相間條紋糖果，形狀像小手杖，英文名稱是什麼？',
+        options: ['candy cane', 'Christmas tree', 'Santa Claus', 'bell'],
+        answer: 0,
+        explanation: '「拐杖糖」是 candy cane（candy 糖果 + cane 手杖）。'
+      },
+      {
+        id: 'm6',
+        targetWord: 'zebra',
+        question: '身上長滿黑白相間條紋、跑得很快的草原動物是哪一個單字？',
+        options: ['zebra', 'lion', 'koala', 'tiger'],
+        answer: 0,
+        explanation: '「斑馬」是 zebra（ze-bra），字母 Z 開頭。'
+      },
+      {
+        id: 'm7',
+        targetWord: 'glue',
+        question: '做美勞課勞作時，用來把兩張色紙黏在一起的文具是？',
+        options: ['glue', 'blue', 'juice', 'fuse'],
+        answer: 0,
+        explanation: '「膠水」是 glue（g-l-u-e，ue 發長母音 /u/）；blue 是藍色的，juice 是果汁，fuse 是保險絲。'
+      },
+      {
+        id: 'm8',
+        targetWord: 'elephant',
+        question: '陸地上體型最大、有長長的鼻子和大大耳朵的動物是？',
+        options: ['elephant', 'monkey', 'horse', 'turtle'],
+        answer: 0,
+        explanation: '「大象」是 elephant（el-e-phant），注意中間的 ph 發 /f/ 的音。'
+      },
+      {
+        id: 'm9',
+        targetWord: 'Christmas tree',
+        question: '聖誕節時大家會在上面掛滿星星、鈴鐺和彩燈的樹叫做？',
+        options: ['Christmas tree', 'Santa Claus', 'stocking', 'candy cane'],
+        answer: 0,
+        explanation: '「聖誕樹」是 Christmas tree（Christmas 字首 C 要大寫）。'
+      },
+      {
+        id: 'm10',
+        targetWord: 'suit',
+        question: '聖誕老人（Santa Claus）身上穿的那套紅色「套裝／西裝」，英文是哪一個字？',
+        options: ['suit', 'cute', 'Luke', 'flute'],
+        answer: 0,
+        explanation: '「西裝；套裝」是 suit（s-u-i-t，ui 發長母音 /u/）。'
+      }
+    ];
+
+    // 關卡 3：聽音辨字挑戰 (10 題)
+    const LISTENING_QUESTIONS = [
+      {
+        id: 'l1',
+        targetWord: 'horse',
+        audioText: 'horse',
+        options: ['horse', 'house', 'hot', 'nose'],
+        answer: 0,
+        explanation: '你聽到的是中間為 or /ɔr/ 的 horse（馬），而不是雙母音 /aʊ/ 的 house（房子）喔！'
+      },
+      {
+        id: 'l2',
+        targetWord: 'lion',
+        audioText: 'lion',
+        options: ['lion', 'line', 'nine', 'tiger'],
+        answer: 0,
+        explanation: '你聽到的是兩音節的 lion（獅子，/ˈlaɪən/），字尾有輕音節 -on；line 只有一個音節。'
+      },
+      {
+        id: 'l3',
+        targetWord: 'koala',
+        audioText: 'koala',
+        options: ['koala', 'cola', 'color', 'kangaroo'],
+        answer: 0,
+        explanation: '你聽到的是三音節的 koala（無尾熊，ko-a-la），中間有一個獨立的 /ɑ/ 音節，和兩音節的 cola（可樂）不同！'
+      },
+      {
+        id: 'l4',
+        targetWord: 'flute',
+        audioText: 'flute',
+        options: ['flute', 'fruit', 'blue', 'glue'],
+        answer: 0,
+        explanation: '你聽到的是字首為 /fl/ 的 flute（長笛，u_e 發音），不是字首為 /fr/ 的 fruit（水果）！'
+      },
+      {
+        id: 'l5',
+        targetWord: 'suit',
+        audioText: 'suit',
+        options: ['suit', 'sweet', 'sit', 'star'],
+        answer: 0,
+        explanation: '你聽到的是長母音 /u/ 的 suit（西裝；套裝，ui 規則），不是長母音 /i/ 的 sweet（甜的）。'
+      },
+      {
+        id: 'l6',
+        targetWord: 'bell',
+        audioText: 'bell',
+        options: ['bell', 'ball', 'bear', 'blue'],
+        answer: 0,
+        explanation: '你聽到的是短母音 /ɛ/ 的 bell（鈴鐺），不是 /ɔ/ 音的 ball（球）。'
+      },
+      {
+        id: 'l7',
+        targetWord: 'turtle',
+        audioText: 'turtle',
+        options: ['turtle', 'turkey', 'tiger', 'thirty'],
+        answer: 0,
+        explanation: '你聽到的是字尾為 /təl/ 的 turtle（烏龜），而不是字尾為 /ki/ 的 turkey（火雞）。'
+      },
+      {
+        id: 'l8',
+        targetWord: 'juice',
+        audioText: 'juice',
+        options: ['juice', 'glue', 'cute', 'Luke'],
+        answer: 0,
+        explanation: '你聽到的是 /dʒ/ 開頭、/s/ 結尾的 juice（果汁，ui 發長母音 /u/）。'
+      },
+      {
+        id: 'l9',
+        targetWord: 'stocking',
+        audioText: 'stocking',
+        options: ['stocking', 'star', 'candy cane', 'Santa Claus'],
+        answer: 0,
+        explanation: '你聽到的是 stock-ing（聖誕襪），字尾有 -ing 鼻音。'
+      },
+      {
+        id: 'l10',
+        targetWord: 'zebra',
+        audioText: 'zebra',
+        options: ['zebra', 'elephant', 'monkey', 'monkey'],
+        answer: 0,
+        explanation: '你聽到的是 /z/ 開頭的 zebra（斑馬，ze-bra）。'
+      }
+    ];
+    // 修正 l10 選項避免重複
+    LISTENING_QUESTIONS[9].options = ['zebra', 'elephant', 'monkey', 'koala'];
+
+    // 關卡 4：字母拼圖與拼寫特訓 (10 題)
+    const SPELLING_QUESTIONS = [
+      {
+        id: 's1',
+        targetWord: 'koala',
+        zh: '無尾熊',
+        syllables: 'ko-a-la',
+        hint: 'k _ a _ a（5 個字母，澳洲特有動物）',
+        explanation: 'k-o-a-l-a = koala，三個音節 ko - a - la。'
+      },
+      {
+        id: 's2',
+        targetWord: 'elephant',
+        zh: '大象',
+        syllables: 'el-e-phant',
+        hint: 'e l e + p h + a n t（8 個字母，ph 發 /f/）',
+        explanation: 'e-l-e-p-h-a-n-t = elephant，記得中間是 ph！'
+      },
+      {
+        id: 's3',
+        targetWord: 'turtle',
+        zh: '烏龜',
+        syllables: 'tur-tle',
+        hint: 't u r + t l e（6 個字母）',
+        explanation: 't-u-r (tur) + t-l-e (tle) = turtle。'
+      },
+      {
+        id: 's4',
+        targetWord: 'monkey',
+        zh: '猴子',
+        syllables: 'mon-key',
+        hint: 'm o n + k e y（6 個字母，包含 key 鑰匙）',
+        explanation: 'm-o-n + k-e-y = monkey。'
+      },
+      {
+        id: 's5',
+        targetWord: 'candy cane',
+        zh: '拐杖糖',
+        syllables: 'can-dy cane',
+        hint: 'candy + [空格] + cane（記得點選「␣ 空格」方塊！）',
+        explanation: 'c-a-n-d-y + 空格 + c-a-n-e = candy cane（中間要空一格）。'
+      },
+      {
+        id: 's6',
+        targetWord: 'Christmas tree',
+        zh: '聖誕樹',
+        syllables: 'Christ-mas tree',
+        hint: 'Christmas（大寫 C）+ [空格] + tree',
+        explanation: 'C-h-r-i-s-t-m-a-s + 空格 + t-r-e-e = Christmas tree（Christmas 字首大寫，中間有 t 不發音）。'
+      },
+      {
+        id: 's7',
+        targetWord: 'stocking',
+        zh: '聖誕襪',
+        syllables: 'stock-ing',
+        hint: 's t o c k + i n g（8 個字母）',
+        explanation: 's-t-o-c-k + i-n-g = stocking。'
+      },
+      {
+        id: 's8',
+        targetWord: 'Santa Claus',
+        zh: '聖誕老人',
+        syllables: 'San-ta Claus',
+        hint: 'Santa（大寫 S）+ [空格] + Claus（大寫 C）',
+        explanation: 'S-a-n-t-a + 空格 + C-l-a-u-s = Santa Claus（兩個字首都要大寫！）。'
+      },
+      {
+        id: 's9',
+        targetWord: 'flute',
+        zh: '長笛 (Phonics: u_e)',
+        syllables: 'flute (u_e)',
+        hint: 'f l + u _ e（5 個字母，u_e 長音）',
+        explanation: 'f-l-u-t-e = flute，字尾不發音的 e 讓前面的 u 發長音。'
+      },
+      {
+        id: 's10',
+        targetWord: 'juice',
+        zh: '果汁 (Phonics: ui)',
+        syllables: 'juice (ui)',
+        hint: 'j + u i + c e（5 個字母，ui 長音）',
+        explanation: 'j-u-i-c-e = juice，中間使用母音組合 ui 發長母音 /u/。'
+      }
+    ];
+
+    // 關卡 5B：精熟總挑戰 (8 題綜合測驗)
+    const BOSS_QUESTIONS = [
+      {
+        id: 'b1',
+        targetWord: 'koala',
+        type: '動物單複數與問答',
+        question: 'A: How many ______ are there in the tree?   B: There are six.',
+        options: ['koalas', 'koala', 'a koala', 'one koala'],
+        answer: 0,
+        explanation: 'How many 後面必須接「複數可數名詞」，且答句為 six（6 隻），因此 koala 字尾加 s 成為 koalas。'
+      },
+      {
+        id: 'b2',
+        targetWord: 'Christmas tree',
+        type: '節慶拼寫格式',
+        question: '下列哪一個「聖誕樹」的英文大小寫與空格格式完全正確？',
+        options: ['Christmas tree', 'christmas tree', 'Christmastree', 'Chistmas tree'],
+        answer: 0,
+        explanation: 'Christmas 是節慶專有名詞，字首 C 必須大寫，且與 tree 之間有空格，中間還有一個不發音的 t。'
+      },
+      {
+        id: 'b3',
+        targetWord: 'flute',
+        type: 'Phonics u_e/ue/ui 歸類',
+        question: '找出與 "cute" 擁有相同「u_e」長母音拼讀結構的單字：',
+        options: ['flute', 'glue', 'juice', 'suit'],
+        answer: 0,
+        explanation: 'cute 與 flute 都是「u + 子音 + 不發音的 e」(u_e) 結構；glue 是 ue，juice 與 suit 是 ui。'
+      },
+      {
+        id: 'b4',
+        targetWord: 'juice',
+        type: 'Phonics u_e/ue/ui 歸類',
+        question: '找出與 "suit" 擁有相同母音組合（ui）的單字：',
+        options: ['juice', 'blue', 'Luke', 'fuse'],
+        answer: 0,
+        explanation: 'suit（s-u-i-t）與 juice（j-u-i-c-e）都含有母音組合 ui，發長母音 /u/。'
+      },
+      {
+        id: 'b5',
+        targetWord: 'Santa Claus',
+        type: '耶誕節文化常識',
+        question: 'Who wears a red suit and puts gifts in the stocking on Christmas Eve?',
+        options: ['Santa Claus', 'Luke', 'A koala', 'A zebra'],
+        answer: 0,
+        explanation: '在平安夜穿著紅套裝、把禮物放進聖誕襪裡的是「聖誕老人」（Santa Claus）。'
+      },
+      {
+        id: 'b6',
+        targetWord: 'elephant',
+        type: '動物拼寫細節',
+        question: '請選出「大象」的正確英文拼寫：',
+        options: ['elephant', 'elefant', 'elephent', 'alephant'],
+        answer: 0,
+        explanation: '「大象」正確拼法為 e-l-e-p-h-a-n-t，字母組合 ph 發 /f/ 的音。'
+      },
+      {
+        id: 'b7',
+        targetWord: 'glue',
+        type: 'Phonics u_e/ue/ui 歸類',
+        question: '哪一個單字的字尾母音組合與 "blue"（ue）相同？',
+        options: ['glue', 'cute', 'suit', 'flute'],
+        answer: 0,
+        explanation: 'blue 與 glue 的字尾都是 ue，發長母音 /u/。'
+      },
+      {
+        id: 'b8',
+        targetWord: 'candy cane',
+        type: '耶誕節單字辨識',
+        question: '單字 "can-dy cane" 的中文意思是下列哪一個？',
+        options: ['拐杖糖', '聖誕襪', '金鈴鐺', '聖誕樹'],
+        answer: 0,
+        explanation: 'candy cane 是「拐杖糖」；聖誕襪是 stocking，鈴鐺是 bell，聖誕樹是 Christmas tree。'
+      }
+    ];
+
+    /* ==========================================================================
+       3. 狀態管理與 LocalStorage 持久化 (hwg5_u4_vocab_mastery_v1)
+       ========================================================================== */
+    const STORAGE_KEY = 'hwg5_u4_vocab_mastery_v1';
+
+    let appState = {
+      profile: { className: '', seat: '', name: '' },
+      speechRate: 1.0,
+      activeTab: 'flashcards',
+      flashcardFilter: 'all',
+      flippedCards: {},
+      masteredVocab: {},      // { v_elephant: true, ... }
+      meaning: {},            // { m1: selectedIdx }
+      listening: {},          // { l1: selectedIdx }
+      spellingMode: 'tiles',  // 'tiles' | 'keyboard'
+      spelling: {},           // { s1: { tileIndices: [], typedText: '', checked: bool, isCorrect: bool, hintUsed: bool } }
+      boss: {},               // { b1: selectedIdx }
+      wrongWords: [],         // ['koala', 'flute', ...]
+      clinicWrongChoice: {}   // { 'koala': '大象' }
+    };
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = {
+            ...appState,
+            ...parsed,
+            profile: { className: '', seat: '', name: '', ...(parsed.profile || {}) },
+            wrongWords: Array.isArray(parsed.wrongWords) ? parsed.wrongWords : []
+          };
+        }
+      } catch (e) {
+        console.warn('讀取進度失敗:', e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('儲存進度失敗:', e);
+      }
+      updateDashboard();
+    }
+
+    function saveStudentProfile() {
+      appState.profile.className = document.getElementById('classSelect').value;
+      appState.profile.seat = document.getElementById('seatInput').value.trim();
+      appState.profile.name = document.getElementById('nameInput').value.trim();
+      saveProgress();
+    }
+
+    /* ==========================================================================
+       4. Web Speech API 美式英語朗讀 & Web Audio API 清脆提示音
+       ========================================================================== */
+    let preferredVoice = null;
+
+    function initVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+      preferredVoice =
+        voices.find(v => v.lang === 'en-US' && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Samantha'))) ||
+        voices.find(v => v.lang === 'en-US') ||
+        voices.find(v => v.lang.startsWith('en'));
+    }
+
+    if ('speechSynthesis' in window) {
+      initVoices();
+      window.speechSynthesis.onvoiceschanged = initVoices;
+    }
+
+    function speakText(text, customRate = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast('您的瀏覽器不支援語音朗讀功能');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      if (preferredVoice) utterance.voice = preferredVoice;
+      utterance.rate = customRate !== null ? customRate : appState.speechRate;
+      utterance.pitch = 1.05;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleSpeechRate() {
+      appState.speechRate = appState.speechRate === 1.0 ? 0.75 : 1.0;
+      updateRateLabel();
+      saveProgress();
+      showToast(`已切換朗讀語速為 ${appState.speechRate === 1.0 ? '1.0x 正常語速' : '0.75x 慢速清晰'}`);
+    }
+
+    function updateRateLabel() {
+      document.getElementById('rateLabel').textContent =
+        appState.speechRate === 1.0 ? '1.0x 正常語速' : '0.75x 慢速清晰';
+    }
+
+    // Web Audio API 溫和答題音效
+    let audioCtx = null;
+    function playTone(isCorrect) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (isCorrect) {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now);
+          osc.stop(now + 0.34);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(174.61, now + 0.12);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        }
+      } catch (e) {
+        // 忽略自動播放限制
+      }
+    }
+
+    function trackWrongWord(word) {
+      if (word && !appState.wrongWords.includes(word)) {
+        appState.wrongWords.push(word);
+      }
+    }
+
+    /* ==========================================================================
+       5. 關卡 1：有聲單字翻翻卡渲染與互動
+       ========================================================================== */
+    function setFlashcardFilter(cat) {
+      appState.flashcardFilter = cat;
+      saveProgress();
+      renderFlashcards();
+    }
+
+    function toggleFlipCard(id) {
+      appState.flippedCards[id] = !appState.flippedCards[id];
+      renderFlashcards();
+    }
+
+    function toggleMastered(event, id) {
+      event.stopPropagation();
+      appState.masteredVocab[id] = !appState.masteredVocab[id];
+      if (appState.masteredVocab[id]) {
+        playTone(true);
+        showToast('太棒了！已標記為「⭐ 已記熟」！');
+      }
+      saveProgress();
+      renderFlashcards();
+    }
+
+    function renderFlashcards() {
+      ['all', 'animals', 'christmas', 'phonics'].forEach(cat => {
+        const btn = document.getElementById(`filter-${cat}`);
+        btn.classList.toggle('active', appState.flashcardFilter === cat);
+      });
+
+      const list = VOCAB_DATA.filter(v =>
+        appState.flashcardFilter === 'all' ? true : v.category === appState.flashcardFilter
+      );
+
+      document.getElementById('flashcardsGrid').innerHTML = list.map(item => {
+        const isFlipped = !!appState.flippedCards[item.id];
+        const isMastered = !!appState.masteredVocab[item.id];
+        const escWord = item.word.replace(/'/g, "\\'");
+        const escEx = item.example.replace(/'/g, "\\'");
+
+        const catClass =
+          item.category === 'animals' ? 'cat-animals' :
+          item.category === 'christmas' ? 'cat-christmas' : 'cat-phonics';
+        const catText =
+          item.category === 'animals' ? '🦁 動物單字' :
+          item.category === 'christmas' ? '🎄 耶誕節慶' : '🔤 Phonics';
+
+        return `
+          <div class="fc-scene" onclick="toggleFlipCard('${item.id}')">
+            <div class="fc-card ${isFlipped ? 'flipped' : ''}">
+              <!-- 正面 -->
+              <div class="fc-face ${isMastered ? 'mastered-border' : ''}">
+                <div class="fc-top-bar">
+                  <span class="cat-tag ${catClass}">${catText}</span>
+                  <button class="star-toggle ${isMastered ? 'is-mastered' : ''}" onclick="toggleMastered(event, '${item.id}')">
+                    ${isMastered ? '已記熟 ✓' : '⭐ 標記已記熟'}
+                  </button>
+                </div>
+
+                <div class="fc-center">
+                  <div class="fc-emoji">${item.emoji}</div>
+                  <div class="fc-word">${item.word}</div>
+                  <div class="fc-phonetic">${item.syllables} · ${item.ipa}</div>
+                </div>
+
+                <div class="fc-bottom">
+                  <button class="btn-tts" onclick="event.stopPropagation(); speakText('${escWord}')">
+                    🔊 聽發音
+                  </button>
+                  <span class="fc-flip-hint">↻ 點擊翻面看中文</span>
+                </div>
+              </div>
+
+              <!-- 背面 -->
+              <div class="fc-face fc-back">
+                <div class="fc-top-bar">
+                  <span class="fc-back-zh">${item.emoji} ${item.word}（${item.zh}）</span>
+                  <span class="fc-flip-hint">↻ 翻回正面</span>
+                </div>
+
+                <div class="fc-tip-box">
+                  <strong>💡 記憶與拼讀秘訣：</strong>${item.tip}
+                </div>
+
+                <div class="fc-ex-box">
+                  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+                    <span style="font-size:11px; font-weight:800; color:var(--amber-900);">🗣️ 課文生活例句</span>
+                    <button class="btn-tts" style="padding:3px 9px;" onclick="event.stopPropagation(); speakText('${escEx}')">
+                      🔊 朗讀例句
+                    </button>
+                  </div>
+                  <div style="font-size:13px; font-weight:900; color:var(--slate-900);">${item.example}</div>
+                  <div style="font-size:11px; color:var(--slate-500);">${item.exampleZh}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================================
+       6. 關卡 2 (情境定義配對) & 關卡 5B (精熟總挑戰) 即時選擇題渲染
+       ========================================================================== */
+    function renderInstantChoiceStage(questions, stateKey, containerId) {
+      document.getElementById(containerId).innerHTML = questions.map((q, idx) => {
+        const userChoice = appState[stateKey][q.id];
+        const isAnswered = userChoice !== undefined;
+        const isCorrect = userChoice === q.answer;
+
+        const optsHtml = q.options.map((opt, optIdx) => {
+          let cls = 'opt-btn';
+          if (isAnswered) {
+            if (optIdx === q.answer) cls += ' opt-correct';
+            else if (optIdx === userChoice) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          const escOpt = opt.replace(/'/g, "\\'");
+          return `
+            <div class="opt-wrap">
+              <button class="${cls}" onclick="handleInstantChoice('${stateKey}', '${q.id}', ${optIdx})">
+                <span class="opt-letter">${String.fromCharCode(65 + optIdx)}</span>
+                <span>${opt}</span>
+              </button>
+              <button class="opt-audio-btn" onclick="speakText('${escOpt}')" title="朗讀選項單字">🔊</button>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="q-card ${isAnswered ? (isCorrect ? 'correct' : 'wrong') : ''}">
+            <div class="q-head">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="q-num">第 ${idx + 1} 題</span>
+                ${q.type ? `<span class="pill-tag pill-emerald">${q.type}</span>` : ''}
+              </div>
+              <button class="btn-tts" onclick="speakText(\`${q.question.replace(/______/g, 'blank').replace(/'/g, "\\'")}\`)">
+                🔊 朗讀題目
+              </button>
+            </div>
+
+            <div class="q-text">${q.question}</div>
+            <div class="options-grid">${optsHtml}</div>
+
+            ${isAnswered ? `
+              <div class="feedback-box ${isCorrect ? 'fb-ok' : 'fb-err'}">
+                <div style="font-weight:900; margin-bottom:3px;">
+                  ${isCorrect
+                    ? `✅ 答對了！就是 "${q.options[q.answer]}"！`
+                    : `❌ 答錯囉！正確答案是 (${String.fromCharCode(65 + q.answer)}) ${q.options[q.answer]}（已自動收入「錯題急救包」）`
+                  }
+                </div>
+                <div><strong>【詳細解析】</strong>${q.explanation}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleInstantChoice(stateKey, qId, optIdx) {
+      const questions = stateKey === 'meaning' ? MEANING_QUESTIONS : BOSS_QUESTIONS;
+      const q = questions.find(item => item.id === qId);
+      const isCorrect = optIdx === q.answer;
+
+      appState[stateKey][qId] = optIdx;
+      if (!isCorrect) {
+        trackWrongWord(q.targetWord);
+      }
+      playTone(isCorrect);
+      speakText(q.options[optIdx]);
+      saveProgress();
+
+      if (stateKey === 'meaning') renderMeaning();
+      else if (stateKey === 'boss') renderBoss();
+      renderClinic();
+    }
+
+    function renderMeaning() {
+      renderInstantChoiceStage(MEANING_QUESTIONS, 'meaning', 'meaningList');
+    }
+
+    function renderBoss() {
+      renderInstantChoiceStage(BOSS_QUESTIONS, 'boss', 'bossList');
+      renderCompletionSummary();
+    }
+
+    function renderCompletionSummary() {
+      const stats = getStatsSummary();
+      const box = document.getElementById('completionSummaryCard');
+      if (stats.bossDone === 8) {
+        box.innerHTML = `
+          <div class="summary-banner">
+            <div>
+              <div style="font-size:13px; font-weight:800; opacity:0.9;">🎉 恭喜完成 Unit 4 精熟總挑戰！</div>
+              <div style="font-size:22px; font-weight:900; margin:4px 0;">
+                總挑戰得分：${stats.bossScore} / 8 題 ｜ 整體精熟度：${stats.masteryScore} 分（${stats.badgeTitle}）
+              </div>
+              <div style="font-size:13px; opacity:0.95;">你可以點擊「複製成績單」將學習成果交給老師或家長！</div>
+            </div>
+            <button class="btn-pill" style="background:#fff; color:var(--emerald-900); font-size:14px; padding:11px 18px;" onclick="copyScoreReport()">
+              📋 立即複製成績單
+            </button>
+          </div>
+        `;
+      } else {
+        box.innerHTML = '';
+      }
+    }
+
+    /* ==========================================================================
+       7. 關卡 3：聽音辨字挑戰 (10 題，點擊選項立即檢核)
+       ========================================================================== */
+    function renderListening() {
+      document.getElementById('listeningList').innerHTML = LISTENING_QUESTIONS.map((q, idx) => {
+        const userChoice = appState.listening[q.id];
+        const isAnswered = userChoice !== undefined;
+        const isCorrect = userChoice === q.answer;
+
+        const optsHtml = q.options.map((opt, optIdx) => {
+          let cls = 'opt-btn';
+          if (isAnswered) {
+            if (optIdx === q.answer) cls += ' opt-correct';
+            else if (optIdx === userChoice) cls += ' opt-wrong';
+            else cls += ' opt-dim';
+          }
+          const escOpt = opt.replace(/'/g, "\\'");
+          return `
+            <div class="opt-wrap">
+              <button class="${cls}" onclick="handleListeningChoice('${q.id}', ${optIdx})">
+                <span class="opt-letter">${String.fromCharCode(65 + optIdx)}</span>
+                <span>${opt}</span>
+              </button>
+              ${isAnswered ? `<button class="opt-audio-btn" onclick="speakText('${escOpt}')" title="聽此選項發音比較">🔊</button>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="q-card ${isAnswered ? (isCorrect ? 'correct' : 'wrong') : ''}">
+            <div class="q-head">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="q-num">聽音 Q${idx + 1}</span>
+                <span style="font-size:14px; font-weight:800; color:var(--slate-700);">請聆聽發音，選出正確的單字：</span>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn-primary" style="padding:8px 14px; font-size:13px;" onclick="speakText('${q.audioText}', 1.0)">
+                  🔊 播放題目發音
+                </button>
+                <button class="btn-tts" onclick="speakText('${q.audioText}', 0.75)">
+                  🐢 慢速播放
+                </button>
+              </div>
+            </div>
+
+            <div class="options-grid">${optsHtml}</div>
+
+            ${isAnswered ? `
+              <div class="feedback-box ${isCorrect ? 'fb-ok' : 'fb-err'}">
+                <div style="font-weight:900; margin-bottom:3px;">
+                  ${isCorrect
+                    ? `✅ 聽力完全正確！題目單字就是 "${q.audioText}"！`
+                    : `❌ 聽錯囉！題目單字是 (${String.fromCharCode(65 + q.answer)}) ${q.audioText}（已自動收入「錯題急救包」）`
+                  }
+                </div>
+                <div><strong>【發音辨析】</strong>${q.explanation}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleListeningChoice(qId, optIdx) {
+      const q = LISTENING_QUESTIONS.find(item => item.id === qId);
+      const isCorrect = optIdx === q.answer;
+      appState.listening[qId] = optIdx;
+      if (!isCorrect) {
+        trackWrongWord(q.targetWord);
+      }
+      playTone(isCorrect);
+      saveProgress();
+      renderListening();
+      renderClinic();
+    }
+
+    /* ==========================================================================
+       8. 關卡 4：字母拼圖與拼寫特訓 (10 題，雙模式＋逐字母色彩比對)
+       ========================================================================== */
+    function setSpellingMode(mode) {
+      appState.spellingMode = mode;
+      saveProgress();
+      renderSpelling();
+    }
+
+    function getScrambledTiles(q) {
+      const indexed = q.targetWord.split('').map((ch, idx) => ({ ch, origIdx: idx }));
+      return indexed.sort((a, b) => ((a.origIdx * 7 + q.id.charCodeAt(1)) % 13) - ((b.origIdx * 7 + q.id.charCodeAt(1)) % 13));
+    }
+
+    function renderSpelling() {
+      document.getElementById('mode-tiles').classList.toggle('active', appState.spellingMode === 'tiles');
+      document.getElementById('mode-keyboard').classList.toggle('active', appState.spellingMode === 'keyboard');
+
+      document.getElementById('spellingList').innerHTML = SPELLING_QUESTIONS.map((q, idx) => {
+        if (!appState.spelling[q.id]) {
+          appState.spelling[q.id] = { tileIndices: [], typedText: '', checked: false, isCorrect: false, hintUsed: false };
+        }
+        const st = appState.spelling[q.id];
+        const scrambled = getScrambledTiles(q);
+
+        // 逐字母色彩比對
+        let diffHtml = '';
+        if (st.checked && !st.isCorrect) {
+          const userStr = appState.spellingMode === 'tiles'
+            ? st.tileIndices.map(i => q.targetWord[i]).join('')
+            : (st.typedText || '').trim();
+
+          const badges = q.targetWord.split('').map((expectedCh, cIdx) => {
+            const actualCh = userStr[cIdx];
+            const ok = actualCh === expectedCh;
+            const showChar = expectedCh === ' ' ? '␣(空格)' : expectedCh;
+            return `<span class="diff-char ${ok ? 'diff-ok' : 'diff-bad'}">${showChar}</span>`;
+          }).join('');
+
+          diffHtml = `
+            <div style="margin-top:8px; background:#fff; padding:8px 10px; border-radius:10px; border:1px solid var(--coral-200);">
+              <div style="font-size:11px; font-weight:800; color:var(--slate-700); margin-bottom:4px;">逐字母比對（綠框＝正確，紅框＝拼錯、漏字或大小寫有誤）：</div>
+              <div class="diff-row">${badges}</div>
+            </div>
+          `;
+        }
+
+        let inputArea = '';
+        if (appState.spellingMode === 'tiles') {
+          const slots = st.tileIndices.length === 0
+            ? `<span style="font-size:13px; color:var(--slate-500); font-weight:700;">請依序點擊下方字母方塊拼出單字...</span>`
+            : st.tileIndices.map((origIdx, pos) => {
+                const ch = q.targetWord[origIdx];
+                return `<button class="tile-btn selected ${ch === ' ' ? 'space-tile' : ''}" onclick="removeSpellingTile('${q.id}', ${pos})" title="點擊退回">${ch === ' ' ? '␣ 空格' : ch}</button>`;
+              }).join('');
+
+          const bank = scrambled.map(item => {
+            const used = st.tileIndices.includes(item.origIdx);
+            return `<button class="tile-btn ${item.ch === ' ' ? 'space-tile' : ''}" ${used ? 'disabled' : ''} onclick="addSpellingTile('${q.id}', ${item.origIdx})">${item.ch === ' ' ? '␣ 空格' : item.ch}</button>`;
+          }).join('');
+
+          inputArea = `
+            <div class="spell-slot-area">${slots}</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">${bank}</div>
+          `;
+        } else {
+          inputArea = `
+            <div>
+              <input
+                type="text"
+                class="spell-input"
+                value="${st.typedText || ''}"
+                placeholder="請輸入英文單字（注意大小寫與空格）..."
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                oninput="updateTypedSpelling('${q.id}', this.value)"
+                onkeydown="if(event.key==='Enter') checkSpelling('${q.id}')"
+              />
+            </div>
+          `;
+        }
+
+        return `
+          <div class="q-card ${st.checked ? (st.isCorrect ? 'correct' : 'wrong') : ''}">
+            <div class="q-head">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                <span class="q-num">拼寫 Q${idx + 1}</span>
+                <span style="font-size:18px; font-weight:900; color:var(--slate-900);">中文：${q.zh}</span>
+                <span class="pill-tag pill-emerald">${q.syllables}</span>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn-tts" onclick="speakText('${q.targetWord}')">🔊 聽發音提示</button>
+                <button class="btn-secondary" onclick="showSpellingHint('${q.id}')">💡 提示</button>
+              </div>
+            </div>
+
+            ${st.hintUsed ? `
+              <div style="margin-bottom:10px; padding:7px 12px; border-radius:10px; background:var(--amber-50); border:1px solid var(--amber-200); font-size:12px; font-weight:800; color:var(--amber-900);">
+                💡 拼字線索：${q.hint}
+              </div>
+            ` : ''}
+
+            ${inputArea}
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn-primary" onclick="checkSpelling('${q.id}')">✅ 檢核答案</button>
+              ${appState.spellingMode === 'tiles' ? `<button class="btn-secondary" onclick="backspaceSpellingTile('${q.id}')">⌫ 退回一格</button>` : ''}
+              <button class="btn-secondary" onclick="clearSpelling('${q.id}')">🔄 清空重拼</button>
+            </div>
+
+            ${st.checked ? `
+              <div class="feedback-box ${st.isCorrect ? 'fb-ok' : 'fb-err'}">
+                <div style="font-weight:900; margin-bottom:3px;">
+                  ${st.isCorrect
+                    ? `✅ 拼寫完全正確！${q.targetWord}`
+                    : `❌ 拼寫有誤！正確拼法為：${q.targetWord}（已自動收入「錯題急救包」）`
+                  }
+                </div>
+                ${diffHtml}
+                <div style="margin-top:6px;"><strong>【拼讀拆解解析】</strong>${q.explanation}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addSpellingTile(qId, origIdx) {
+      const st = appState.spelling[qId];
+      if (!st.tileIndices.includes(origIdx)) {
+        st.tileIndices.push(origIdx);
+        st.checked = false;
+        saveProgress();
+        renderSpelling();
+      }
+    }
+
+    function removeSpellingTile(qId, pos) {
+      const st = appState.spelling[qId];
+      st.tileIndices.splice(pos, 1);
+      st.checked = false;
+      saveProgress();
+      renderSpelling();
+    }
+
+    function backspaceSpellingTile(qId) {
+      const st = appState.spelling[qId];
+      if (st.tileIndices.length > 0) {
+        st.tileIndices.pop();
+        st.checked = false;
+        saveProgress();
+        renderSpelling();
+      }
+    }
+
+    function updateTypedSpelling(qId, val) {
+      appState.spelling[qId].typedText = val;
+      appState.spelling[qId].checked = false;
+      saveProgress();
+    }
+
+    function showSpellingHint(qId) {
+      appState.spelling[qId].hintUsed = true;
+      saveProgress();
+      renderSpelling();
+    }
+
+    function clearSpelling(qId) {
+      appState.spelling[qId].tileIndices = [];
+      appState.spelling[qId].typedText = '';
+      appState.spelling[qId].checked = false;
+      saveProgress();
+      renderSpelling();
+    }
+
+    function checkSpelling(qId) {
+      const q = SPELLING_QUESTIONS.find(item => item.id === qId);
+      const st = appState.spelling[qId];
+      let userAns = '';
+
+      if (appState.spellingMode === 'tiles') {
+        if (st.tileIndices.length === 0) {
+          showToast('請先點擊字母方塊拼出單字再檢核喔！');
+          return;
+        }
+        userAns = st.tileIndices.map(i => q.targetWord[i]).join('');
+      } else {
+        userAns = (st.typedText || '').trim().replace(/\s+/g, ' ');
+        if (!userAns) {
+          showToast('請先輸入英文單字再檢核喔！');
+          return;
+        }
+      }
+
+      // 專有名詞（Santa Claus, Luke, Christmas tree）在鍵盤模式下比對精確字母或容許標準拼寫，方塊模式則精確比對
+      const isCorrect = appState.spellingMode === 'tiles'
+        ? userAns === q.targetWord
+        : userAns.toLowerCase() === q.targetWord.toLowerCase();
+
+      st.checked = true;
+      st.isCorrect = isCorrect;
+      if (!isCorrect) {
+        trackWrongWord(q.targetWord);
+      }
+      playTone(isCorrect);
+      speakText(q.targetWord);
+      saveProgress();
+      renderSpelling();
+      renderClinic();
+    }
+
+    /* ==========================================================================
+       9. 關卡 5A：專屬錯題急救包 (Wrong-Word Clinic)
+       ========================================================================== */
+    function renderClinic() {
+      const list = appState.wrongWords;
+      document.getElementById('clinicCountBadge').textContent = `待加強：${list.length} 字`;
+      const container = document.getElementById('clinicContainer');
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div style="padding:24px; border-radius:16px; background:var(--emerald-50); border:1.5px solid var(--emerald-200); text-align:center;">
+            <div style="font-size:36px; margin-bottom:6px;">🌟</div>
+            <div style="font-size:16px; font-weight:900; color:var(--emerald-900);">目前沒有待加強的錯題單字！</div>
+            <div style="font-size:13px; color:var(--emerald-700); margin-top:4px;">繼續保持！你可以直接挑戰下方的「8 題精熟總挑戰」。</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="clinic-grid">
+          ${list.map((wStr, idx) => {
+            const vObj = VOCAB_DATA.find(v => v.word.toLowerCase() === wStr.toLowerCase()) || {
+              word: wStr, emoji: '📌', zh: '重點單字', syllables: wStr, tip: '請多聽發音並仔細拼讀！'
+            };
+            const distractors = VOCAB_DATA
+              .filter(v => v.word.toLowerCase() !== vObj.word.toLowerCase())
+              .sort((a, b) => ((a.id.charCodeAt(2) + idx) % 7) - ((b.id.charCodeAt(2) + idx) % 7))
+              .slice(0, 3)
+              .map(v => v.zh);
+
+            const choices = [vObj.zh, ...distractors].sort((a, b) => ((a.charCodeAt(0) + idx) % 5) - ((b.charCodeAt(0) + idx) % 5));
+            const escWord = vObj.word.replace(/'/g, "\\'");
+
+            return `
+              <div class="clinic-card">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:26px;">${vObj.emoji}</span>
+                    <div>
+                      <div style="font-size:18px; font-weight:900; color:var(--slate-900);">${vObj.word}</div>
+                      <div style="font-size:11px; font-weight:800; color:var(--coral-800);">${vObj.syllables}</div>
+                    </div>
+                  </div>
+                  <button class="btn-tts" onclick="speakText('${escWord}')">🔊 聽發音</button>
+                </div>
+
+                <div style="font-size:12px; background:#fff; padding:8px 10px; border-radius:10px; border:1px solid var(--coral-200); color:var(--slate-700);">
+                  <strong>💡 記憶秘訣：</strong>${vObj.tip}
+                </div>
+
+                <div>
+                  <div style="font-size:12px; font-weight:800; color:var(--slate-800); margin-bottom:6px;">
+                    ⚡ 立即重練此字：選出正確中文意思，答對立即移出錯題包！
+                  </div>
+                  <div class="clinic-choices">
+                    ${choices.map(ch => `
+                      <button class="clinic-opt" onclick="drillClinicWord('${escWord}', '${ch.replace(/'/g, "\\'")}')">
+                        ${ch}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function drillClinicWord(wordStr, chosenZh) {
+      const vObj = VOCAB_DATA.find(v => v.word.toLowerCase() === wordStr.toLowerCase());
+      if (vObj && chosenZh === vObj.zh) {
+        appState.wrongWords = appState.wrongWords.filter(w => w.toLowerCase() !== wordStr.toLowerCase());
+        playTone(true);
+        speakText(wordStr);
+        showToast(`✅ 太棒了！「${wordStr}（${chosenZh}）」已精熟並移出錯題急救包！`);
+        saveProgress();
+        renderClinic();
+      } else {
+        playTone(false);
+        showToast('❌ 還差一點點，再看看記憶秘訣試一次！');
+      }
+    }
+
+    /* ==========================================================================
+       10. 分頁切換、儀表板計算、成績單匯出與重置
+       ========================================================================== */
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      saveProgress();
+
+      document.querySelectorAll('.stage-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`panel-${tabName}`).classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`tab-${tabName}`).classList.add('active');
+    }
+
+    function getStatsSummary() {
+      const masteredCount = Object.values(appState.masteredVocab).filter(Boolean).length;
+
+      let meaningCorrect = 0, meaningDone = 0;
+      MEANING_QUESTIONS.forEach(q => {
+        if (appState.meaning[q.id] !== undefined) {
+          meaningDone++;
+          if (appState.meaning[q.id] === q.answer) meaningCorrect++;
+        }
+      });
+
+      let listeningCorrect = 0, listeningDone = 0;
+      LISTENING_QUESTIONS.forEach(q => {
+        if (appState.listening[q.id] !== undefined) {
+          listeningDone++;
+          if (appState.listening[q.id] === q.answer) listeningCorrect++;
+        }
+      });
+
+      let spellingCorrect = 0, spellingDone = 0;
+      SPELLING_QUESTIONS.forEach(q => {
+        const st = appState.spelling[q.id];
+        if (st && st.checked) {
+          spellingDone++;
+          if (st.isCorrect) spellingCorrect++;
+        }
+      });
+
+      let bossCorrect = 0, bossDone = 0;
+      BOSS_QUESTIONS.forEach(q => {
+        if (appState.boss[q.id] !== undefined) {
+          bossDone++;
+          if (appState.boss[q.id] === q.answer) bossCorrect++;
+        }
+      });
+
+      const totalQuestions = 38; // 10 + 10 + 10 + 8
+      const totalDone = meaningDone + listeningDone + spellingDone + bossDone;
+      const totalCorrect = meaningCorrect + listeningCorrect + spellingCorrect + bossCorrect;
+      const accuracyPct = totalDone === 0 ? 0 : Math.round((totalCorrect / totalDone) * 100);
+
+      // 整體精熟總分 (0-100)：單字卡記熟占 20 分 + 四大測驗答對率占 80 分
+      const cardPoints = Math.round((masteredCount / 22) * 20);
+      const quizPoints = Math.round((totalCorrect / totalQuestions) * 80);
+      const masteryScore = cardPoints + quizPoints;
+
+      let badgeTitle = '🌱 森林見習生';
+      let stars = '★☆☆☆☆';
+      if (masteryScore >= 90) {
+        badgeTitle = '👑 雙語單字王';
+        stars = '★★★★★';
+      } else if (masteryScore >= 70) {
+        badgeTitle = '🦁 動物保育小尖兵';
+        stars = '★★★★☆';
+      } else if (masteryScore >= 40) {
+        badgeTitle = '🐨 無尾熊探險家';
+        stars = '★★★☆☆';
+      } else if (masteryScore > 0) {
+        badgeTitle = '🌱 森林見習生';
+        stars = '★★☆☆☆';
+      }
+
+      return {
+        masteredCount,
+        meaningCorrect, meaningDone,
+        listeningCorrect, listeningDone,
+        spellingCorrect, spellingDone,
+        bossScore: bossCorrect, bossDone,
+        totalQuestions, totalDone, totalCorrect,
+        accuracyPct, masteryScore, badgeTitle, stars
+      };
+    }
+
+    function updateDashboard() {
+      const s = getStatsSummary();
+
+      updateTabBadge('badge-flashcards', s.masteredCount, 22, s.masteredCount === 22);
+      updateTabBadge('badge-meaning', s.meaningCorrect, 10, s.meaningDone === 10);
+      updateTabBadge('badge-listening', s.listeningCorrect, 10, s.listeningDone === 10);
+      updateTabBadge('badge-spelling', s.spellingCorrect, 10, s.spellingDone === 10);
+      updateTabBadge('badge-boss', s.bossScore, 8, s.bossDone === 8);
+
+      document.getElementById('dashMastered').textContent = s.masteredCount;
+      document.getElementById('dashDone').textContent = s.totalDone;
+      document.getElementById('dashAccuracy').textContent = s.accuracyPct;
+      document.getElementById('dashMasteryScore').textContent = s.masteryScore;
+      document.getElementById('dashBadgeTitle').textContent = s.badgeTitle;
+      document.getElementById('dashStars').textContent = s.stars;
+    }
+
+    function updateTabBadge(id, score, max, isDone) {
+      const el = document.getElementById(id);
+      el.textContent = `${score}/${max}`;
+      el.classList.toggle('done', isDone && score === max);
+    }
+
+    function resetStage(stageName) {
+      if (stageName === 'meaning') {
+        appState.meaning = {};
+        renderMeaning();
+      } else if (stageName === 'listening') {
+        appState.listening = {};
+        renderListening();
+      } else if (stageName === 'spelling') {
+        appState.spelling = {};
+        renderSpelling();
+      } else if (stageName === 'boss') {
+        appState.boss = {};
+        renderBoss();
+      }
+      saveProgress();
+      showToast('🔄 已重置本關卡練習紀錄！');
+    }
+
+    function openResetModal() {
+      document.getElementById('resetModal').classList.add('open');
+    }
+
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.remove('open');
+    }
+
+    function confirmResetAll() {
+      const keepProfile = { ...appState.profile };
+      const keepRate = appState.speechRate;
+      const keepTab = appState.activeTab;
+
+      appState = {
+        profile: keepProfile,
+        speechRate: keepRate,
+        activeTab: keepTab,
+        flashcardFilter: 'all',
+        flippedCards: {},
+        masteredVocab: {},
+        meaning: {},
+        listening: {},
+        spellingMode: 'tiles',
+        spelling: {},
+        boss: {},
+        wrongWords: [],
+        clinicWrongChoice: {}
+      };
+      saveProgress();
+      renderAll();
+      closeResetModal();
+      showToast('✅ Unit 4 單字學習紀錄已全部重置！');
+    }
+
+    function buildReportText() {
+      const s = getStatsSummary();
+      const p = appState.profile;
+      const studentLine = [p.className, p.seat ? `${p.seat}號` : '', p.name].filter(Boolean).join(' ') || '（尚未填寫班級座號姓名）';
+      const now = new Date().toLocaleString('zh-TW', { hour12: false });
+      const wrongListText = appState.wrongWords.length > 0 ? appState.wrongWords.join(', ') : '無（全部精熟！）';
+
+      return [
+        `📋 【翰林 Here We Go 5】Unit 4 單字精熟學習成績單`,
+        `單元主題：Unit 4: How Many Koalas Are There? & Festival-Christmas`,
+        `學生資料：${studentLine}`,
+        `匯出時間：${now}`,
+        `----------------------------------------`,
+        `🎖️ 榮譽稱號：${s.badgeTitle} (${s.stars})`,
+        `🏆 整體精熟總分：${s.masteryScore} / 100 分`,
+        `🎯 測驗完成度：${s.totalDone} / ${s.totalQuestions} 題（作答正確率 ${s.accuracyPct}%）`,
+        `⭐ 已記熟單字卡：${s.masteredCount} / 22 字`,
+        `----------------------------------------`,
+        `• 關卡 1（有聲單字翻翻卡）：${s.masteredCount} / 22 字`,
+        `• 關卡 2（看中選英＆定義配對）：${s.meaningCorrect} / 10 題`,
+        `• 關卡 3（聽音辨字挑戰）：${s.listeningCorrect} / 10 題`,
+        `• 關卡 4（字母拼圖與拼寫特訓）：${s.spellingCorrect} / 10 題`,
+        `• 關卡 5（精熟總挑戰）：${s.bossScore} / 8 題`,
+        `----------------------------------------`,
+        `🚑 錯題急救包待加強單字：${wrongListText}`
+      ].join('\n');
+    }
+
+    function copyScoreReport() {
+      const text = buildReportText();
+      const ta = document.getElementById('reportTextArea');
+      ta.value = text;
+      document.getElementById('reportModal').classList.add('open');
+
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('📋 學習成績單已成功複製到剪貼簿！');
+      } catch (e) {
+        showToast('請點擊視窗中的「再次複製文字」按鈕');
+      }
+    }
+
+    function manualCopyFromModal() {
+      const ta = document.getElementById('reportTextArea');
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('📋 已複製成績單文字！');
+      } catch (e) {
+        showToast('複製失敗，請手動選取複製');
+      }
+    }
+
+    function closeReportModal() {
+      document.getElementById('reportModal').classList.remove('open');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('show');
+      }, 2800);
+    }
+
+    function renderAll() {
+      renderFlashcards();
+      renderMeaning();
+      renderListening();
+      renderSpelling();
+      renderClinic();
+      renderBoss();
+      updateRateLabel();
+      switchTab(appState.activeTab || 'flashcards');
+      updateDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      document.getElementById('classSelect').value = appState.profile.className || '';
+      document.getElementById('seatInput').value = appState.profile.seat || '';
+      document.getElementById('nameInput').value = appState.profile.name || '';
+      renderAll();
+    });
+  </script>
+</body>
+</html>
